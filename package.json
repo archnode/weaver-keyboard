@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "ergogen --output ./output --clean ./ergogen",
+    "dev": "ergogen --debug --output ./output --clean ./ergogen"
   },
   "keywords": [],
   "author": "",

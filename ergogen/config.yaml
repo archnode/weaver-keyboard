@@ -1,0 +1,221 @@
+meta:
+  engine: 4.1.0
+  name: weaver
+  version: 0.1
+  ref: &kb_ref "Weaver Keyboard v0.1"
+  author: archnode
+  url: &kb_url https://github.com/archnode/weaver-keyboard
+
+units:
+  # Key and keycap measures
+  kx: u # spacing between key centers (X-axis)
+  ky: u # spacing between key centers (Y-axis)
+  ks: 19 # horizontal space between columns (default: 19)
+  kp: 19 # vertical padding between keys (deafult: 19)
+  px: 2
+  py: 2
+  kcow: 14 # key cutout hole width (cherry: 14, choc: 13.8)
+  kcoh: 14 # key cutout hole height (cherry: 14, choc: 13.8)
+  keycw: 18 # keycap width (cherry: 18, choc: 17.5)
+  keych: 18 # keycap height (cherry: 18, choc: 16.5)
+  vertical_diode_shift: 1.325 # How much to shift to avoid overlap
+  horizontal_diode_shift: 7.4
+  diode_rotation: 0 # Diode rotation
+  switch_rotation: 0 # Hotswap north, led south
+  hand_rotation: 0
+
+  # Physical measures
+  screw_radius: 1.1 # M2 screws
+  screw_diameter: screw_radius * 2
+  screw_head_radius: 2.05
+  screw_head_diameter: screw_head_radius * 2
+  spacer_radius: 2.15 # M2 standoffs
+  spacer_diameter: spacer_radius * 2
+  fillet_radius: 0.5
+  pwr_trace_width: 0.25
+  gnd_trace_width: 0.25
+  signal_trace_width: 0.15
+  via_size: 0.56 # JLCPCB min 0.56 | KiCad default 0.8
+  via_drill: 0.3 # JLCPCB min 0.3 | KiCad default 0.4
+
+  # Case variables
+  case_wall_thickness: 1.2
+  pcb_to_case_wall_tolerance: 0.25
+  bottom_plate_thickness: 1.0
+  top_plate_thickness: 1.6
+  internal_distance_between_plates: 4
+
+points:
+  zones:
+    matrix:
+      key:
+        padding: kp
+        spread: ks
+        tags: 
+          - key
+          - matrix_key
+      anchor:
+        rotate: hand_rotation
+        shift: [100, -100] # Fix KiCad placement
+      columns:
+        outer:
+          key:
+            column_net: C0
+            splay: 6
+        pinky:
+          key:
+            column_net: C1
+            splay: -3
+        ring:
+          key:
+            column_net: C2
+            stagger: 0.65 kp
+            splay: -3
+        middle:
+          key:
+            column_net: C3
+            stagger: 0.25 kp
+        index:
+          key:
+            column_net: C4
+            stagger: -0.25 kp
+        inner:
+          key:
+            column_net: C5
+            stagger: -0.125 kp
+      rows:
+        bottom:
+          key:
+            row_net: R2
+        home:
+          key:
+            row_net: R1
+        top:
+          key:
+            row_net: R0
+
+    thumbfan:
+      key:
+        padding: 0
+        spread: 0
+        stagger: 0
+        autobind: 15
+        tags:
+          - key
+          - thumb_key
+      anchor:
+        ref: matrix_index_bottom
+        shift: [0, -kp]
+      columns:
+        near:
+          key:
+            column_net: C3
+        mid:
+          key:
+            splay: -30
+            column_net: C4
+            stagger: -6
+            spread: ks + 3
+        far:
+          key:
+            height: 1.5 ky
+            splay: 0
+            # rotate: 45
+            column_net: C5
+            stagger: -0.25 ky
+            spread: ks
+            tags:
+              - key
+              - thumb_key
+              - key_1_5u
+      rows:
+        home:
+          row_net: R3
+
+outlines:
+  keys:
+    - what: rectangle
+      where: true
+      size: [kx, ky]
+      bound: false
+      corner: 0
+  board:
+    - what: rectangle
+      where: matrix_index_home
+      size: [83, 42]
+      adjust:
+        shift: [3,2]
+      corner: px
+      bound: true
+    - what: rectangle
+      where: thumbfan_near_home
+      size: [64, 30]
+      adjust:
+        shift: [64 / 2 - kx / 2, 30 / 2 - ky / 2]
+      corner: px
+      bound: true
+    - what: rectangle
+      where: "thumb_key"
+      size: [kx + px, ky + py]
+      bound: true
+      corner: px
+    - what: rectangle
+      where: thumbfan_far_home
+      # size: [kx + px, 1.5 ky + py]
+      size: [kx + px, 1.5 ky + py + 5]
+      adjust:
+        shift: [0, 2.5]
+      bound: true
+      corner: px
+    - what: polygon
+      operation: add
+      bound: true
+      fillet: 1
+      points:
+        - ref: matrix_outer_top
+          shift: [-0.5 kx, 0.5 ky]
+        - ref: matrix_pinky_top
+          shift: [0.5 kx + 2, 0.5 ky]
+        - ref: matrix_pinky_bottom
+          shift: [0.5 kx, -0.5 ky]
+        - ref: matrix_outer_bottom
+          shift: [-0.5 kx, -0.5 ky]
+  combo:
+    - name: board
+    - operation: stack
+      name: keys
+  main:
+    - name: board
+      expand: 1
+      
+
+pcbs:
+  main:
+    template: kicad8
+    outlines:
+      edge:
+        outline: main
+
+    footprints:
+      rp2024_zero:
+        what: rp2040zero
+        where:
+          - ref: matrix_inner_home
+            shift: [14, 10.95]
+            rotate: 0
+      ks33_hotswap:
+        what: switch_gateron_ks27_ks33
+        where: key
+        params:
+          reversible: true
+          hotswap: true
+          from: "{{column_net}}"
+          to: "{{colrow}}"
+      diode:
+        what: diode
+        where: key
+        params:
+          from: "{{colrow}}"
+          to: "{{row_net}}"
+        adjust:
+          shift: [0,8.5]
