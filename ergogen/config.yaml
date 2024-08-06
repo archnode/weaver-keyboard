@@ -224,9 +224,8 @@ pcbs:
           - ref: matrix_inner_home
             shift: [26 + case_wall_thickness + pcb_to_case_wall_tolerance, -6]
             rotate: 90
-      # rotary_encoder:
-      #   what: rotary_encoder_EVQWGD001
-      #   where:
-      #     - ref: matrix_inner_home
-      #       shift: [26 + case_wall_thickness + pcb_to_case_wall_tolerance, 6]
-
+      rotary_encoder:
+        what: rotary_encoder_EVQWGD001
+        where:
+          - ref: matrix_inner_bottom
+            shift: [22 + case_wall_thickness + pcb_to_case_wall_tolerance, -5]
