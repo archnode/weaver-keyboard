@@ -38,6 +38,13 @@ units:
   via_size: 0.56 # JLCPCB min 0.56 | KiCad default 0.8
   via_drill: 0.3 # JLCPCB min 0.3 | KiCad default 0.4
 
+  # Additional footprints
+  mcu_height: 23.5
+  mcu_width: 18
+  mcu_padding: 2
+  scrollwheel_width: 17
+  scrollwheel_height: 14
+
   # Case variables
   case_wall_thickness: 1.2
   pcb_to_case_wall_tolerance: 0.25
@@ -61,11 +68,10 @@ points:
         outer:
           key:
             column_net: C0
-            splay: 6
+            splay: 3
         pinky:
           key:
             column_net: C1
-            splay: -3
         ring:
           key:
             column_net: C2
@@ -109,11 +115,11 @@ points:
       columns:
         near:
           key:
-            column_net: C3
+            column_net: C2
         mid:
           key:
             splay: -30
-            column_net: C4
+            column_net: C3
             stagger: -6
             spread: ks + 3
         far:
@@ -121,7 +127,7 @@ points:
             height: 1.5 ky
             splay: 0
             # rotate: 45
-            column_net: C5
+            column_net: C4
             stagger: -0.25 ky
             spread: ks
             tags:
@@ -131,6 +137,33 @@ points:
       rows:
         home:
           row_net: R3
+
+    mcu:
+      anchor:
+        ref: matrix_inner_top
+      columns:
+        mcu:
+          key:
+            tags: [mcu]
+            width: mcu_height  # footprint width/height unintuitive
+            height: mcu_width
+            rotate: 0
+            shift: [kx / 2 + mcu_padding, -mcu_width/2]
+
+    scrollwheel:
+      anchor:
+        ref: matrix_inner_bottom
+      columns:
+        scrollwheel:
+          key:
+            tags: [scrollwheel]
+            shift: [kx + mcu_padding, 0]
+            column_net: C5
+            width: scrollwheel_width
+            height: scrollwheel_height
+      rows:
+        scrollwheel:
+          row_net: R2
 
 outlines:
   keys:
@@ -142,9 +175,9 @@ outlines:
   board:
     - what: rectangle
       where: matrix_index_home
-      size: [83, 42]
+      size: [83, 44]
       adjust:
-        shift: [3,2]
+        shift: [3,0]
       corner: px
       bound: true
     - what: rectangle
@@ -177,17 +210,16 @@ outlines:
         - ref: matrix_pinky_top
           shift: [0.5 kx + 2, 0.5 ky]
         - ref: matrix_pinky_bottom
-          shift: [0.5 kx, -0.5 ky]
+          shift: [0.5 kx, -0.5 ky - 2.5]
         - ref: matrix_outer_bottom
-          shift: [-0.5 kx, -0.5 ky]
+          shift: [-0.5 kx, -0.5 ky - 2.5]
   combo:
     - name: board
     - operation: stack
       name: keys
   main:
     - name: board
-      expand: 1
-      
+      expand: 0
 
 pcbs:
   weaver:
@@ -198,10 +230,22 @@ pcbs:
     footprints:
       rp2024_zero:
         what: rp2040zero
-        where:
-          - ref: matrix_inner_home
-            shift: [14, 11.95 + pcb_to_case_wall_tolerance]
-            rotate: 0
+        where: mcu
+        params:
+          GP29: C0
+          GP28: C1
+          GP27: C2
+          GP26: C3
+          GP15: C4
+          GP14: C5
+          GP0: R0
+          GP1: R1
+          GP2: R2
+          GP3: R3
+          GP4: R4
+          GP5: R5
+          GP6: R6
+          GP7: R7
       ks33_hotswap:
         what: switch_gateron_ks27_ks33
         where: key
@@ -217,15 +261,47 @@ pcbs:
           from: "{{colrow}}"
           to: "{{row_net}}"
         adjust:
-          shift: [0,8.5]
+          shift: [0,-9.5]
       hdmi_socket:
         what: hdmi_tht_2row_vertical
         where:
-          - ref: matrix_inner_home
-            shift: [26 + case_wall_thickness + pcb_to_case_wall_tolerance, -6]
+          - ref: mcu_mcu
+            shift: [14.75 + case_wall_thickness + pcb_to_case_wall_tolerance, -19]
             rotate: 90
-      rotary_encoder:
+        params:
+          P1: C0
+          P2: C1
+          P3: C2
+          P4: C3
+          P5: C4
+          P6: C5
+          P7: R4
+          P8: R5
+          P9: R6
+          P10: R7
+      scrollwheel:
         what: rotary_encoder_EVQWGD001
-        where:
-          - ref: matrix_inner_bottom
-            shift: [22 + case_wall_thickness + pcb_to_case_wall_tolerance, -5]
+        where: [scrollwheel]
+        params:
+          from: "{{column_net}}"
+          to: "{{colrow}}"
+          A: ENCB_undef
+          B: GND_ENCA
+          C: GND
+          D: undef_ENCB
+      scroll_diode:
+        what: diode
+        where: [scrollwheel]
+        params:
+          from: "{{colrow}}"
+          to: "{{row_net}}"
+        adjust:
+          shift: [-3, -10]
+      kbd_label:
+        what: custom_label
+        where: matrix_ring_bottom
+        params:
+          text: "Weaver Rev. 1.0"
+        adjust:
+          rotate: 90
+          shift: [-2, -10]
