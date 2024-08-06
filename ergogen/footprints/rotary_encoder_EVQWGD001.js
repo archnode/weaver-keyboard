@@ -4,7 +4,15 @@
 
 module.exports = {
   params: {
-
+    designator: "EVQ",
+    side: "F",
+    reversible: false,
+    S1: { type: "net", value: "S1" },
+    S2: { type: "net", value: "S2" },
+    A: { type: "net", value: "A" },
+    B: { type: "net", value: "B" },
+    C: { type: "net", value: "C" },
+    D: { type: "net", value: "D" },
   },
   body: (p) => {
     return `(module RollerEncoder_Panasonic_EVQWGD001 (layer F.Cu) (tedit 6040A10C)
@@ -34,18 +42,13 @@ module.exports = {
   (fp_text user %R (at -2.4 -7.3) (layer F.SilkS)
     (effects (font (size 0.8 0.8) (thickness 0.2)))
   )
-  (pad S1 thru_hole circle (at -6.85 -6.2) (size 1.6 1.6) (drill 0.9) (layers *.Cu *.Mask))
-  (pad S2 thru_hole circle (at -5 -6.2) (size 1.6 1.6) (drill 0.9) (layers *.Cu *.Mask))
-  (pad A thru_hole circle (at -5.625 -3.81) (size 1.6 1.6) (drill 0.9) (layers *.Cu *.Mask))
-  (pad B thru_hole circle (at -5.625 -1.27) (size 1.6 1.6) (drill 0.9) (layers *.Cu *.Mask))
-  (pad C thru_hole circle (at -5.625 1.27) (size 1.6 1.6) (drill 0.9) (layers *.Cu *.Mask))
-  (pad D thru_hole circle (at -5.625 3.81) (size 1.6 1.6) (drill 0.9) (layers *.Cu *.Mask))
+  (pad S1 thru_hole circle (at -6.85 -6.2) (size 1.6 1.6) (drill 0.9) (layers *.Cu *.Mask) ${p.S1.str})
+  (pad S2 thru_hole circle (at -5 -6.2) (size 1.6 1.6) (drill 0.9) (layers *.Cu *.Mask) ${p.S2.str})
+  (pad A thru_hole circle (at -5.625 -3.81) (size 1.6 1.6) (drill 0.9) (layers *.Cu *.Mask) ${p.A.str})
+  (pad B thru_hole circle (at -5.625 -1.27) (size 1.6 1.6) (drill 0.9) (layers *.Cu *.Mask) ${p.B.str})
+  (pad C thru_hole circle (at -5.625 1.27) (size 1.6 1.6) (drill 0.9) (layers *.Cu *.Mask) ${p.C.str})
+  (pad D thru_hole circle (at -5.625 3.81) (size 1.6 1.6) (drill 0.9) (layers *.Cu *.Mask) ${p.D.str})
   (pad "" np_thru_hole circle (at -5.625 6.3) (size 1.5 1.5) (drill 1.5) (layers *.Cu *.Mask))
-  (model ${KICAD_USER_LIB}/3D_models/PanasonicEncoder.STEP
-    (offset (xyz 8.300000000000001 -7 0))
-    (scale (xyz 1 1 1))
-    (rotate (xyz -90 0 -90))
-  )
 )`;
   },
 };

@@ -190,18 +190,17 @@ outlines:
       
 
 pcbs:
-  main:
+  weaver:
     template: kicad8
     outlines:
       edge:
         outline: main
-
     footprints:
       rp2024_zero:
         what: rp2040zero
         where:
           - ref: matrix_inner_home
-            shift: [14, 10.95]
+            shift: [14, 11.95 + pcb_to_case_wall_tolerance]
             rotate: 0
       ks33_hotswap:
         what: switch_gateron_ks27_ks33
@@ -219,3 +218,15 @@ pcbs:
           to: "{{row_net}}"
         adjust:
           shift: [0,8.5]
+      hdmi_socket:
+        what: hdmi_tht_2row_vertical
+        where:
+          - ref: matrix_inner_home
+            shift: [26 + case_wall_thickness + pcb_to_case_wall_tolerance, -6]
+            rotate: 90
+      # rotary_encoder:
+      #   what: rotary_encoder_EVQWGD001
+      #   where:
+      #     - ref: matrix_inner_home
+      #       shift: [26 + case_wall_thickness + pcb_to_case_wall_tolerance, 6]
+
