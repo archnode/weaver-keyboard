@@ -41,7 +41,7 @@ units:
   # Additional footprints
   mcu_height: 23.5
   mcu_width: 18
-  mcu_padding: 2
+  mcu_padding: 3
   scrollwheel_width: 17
   scrollwheel_height: 14
 
@@ -157,7 +157,7 @@ points:
         scrollwheel:
           key:
             tags: [scrollwheel]
-            shift: [kx + mcu_padding, 0]
+            shift: [kx + mcu_padding + 1, -4.5]
             column_net: C5
             width: scrollwheel_width
             height: scrollwheel_height
@@ -266,7 +266,7 @@ pcbs:
         what: hdmi_tht_2row_vertical
         where:
           - ref: mcu_mcu
-            shift: [14.75 + case_wall_thickness + pcb_to_case_wall_tolerance, -19]
+            shift: [12.5 + case_wall_thickness + pcb_to_case_wall_tolerance, -19]
             rotate: 90
         params:
           P1: C0
@@ -289,6 +289,13 @@ pcbs:
           B: GND_ENCA
           C: GND
           D: undef_ENCB
+      switch_5way:
+        what: shkra_boss
+        where: [scrollwheel]
+        adjust:
+          shift: [3, 0]
+        params:
+          side: B
       scroll_diode:
         what: diode
         where: [scrollwheel]
@@ -305,3 +312,12 @@ pcbs:
         adjust:
           rotate: 90
           shift: [-2, -10]
+      jlc_order_number:
+        what: custom_label
+        adjust:
+          ref:
+            - matrix_ring_home
+          shift: [-0.25 kx, 0.5 ky]
+        params:
+          text: "JLCJLCJLCJLC"
+      
