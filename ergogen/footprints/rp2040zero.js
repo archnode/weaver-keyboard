@@ -48,14 +48,6 @@ module.exports = {
       (fp_line (start 5.83 -25.45) (end 14.46 -25.45) (layer F.Fab) (width 0.1))
     `
 
-    const hole_for_buttons = `
-      ${ '' /* holes so that we can access reset and boot button on upside down mcu */}
-      (fp_line (start 5 -5.13) (end 15.5 -5.13) (layer Edge.Cuts) (width 0.12))
-      (fp_line (start 5 -5.13) (end 5 -10.5) (layer Edge.Cuts) (width 0.12))
-      (fp_line (start 15.5 -10.5) (end 15.5 -5.13) (layer Edge.Cuts) (width 0.12))
-      (fp_line (start 15.5 -10.5) (end 5 -10.5) (layer Edge.Cuts) (width 0.12))
-      
-    `
     function pins(def_neg, def_pos) {
       return `
         ${'' /* actual pins */}
@@ -89,7 +81,6 @@ module.exports = {
     if (p.reverse) {
       return `
         ${standard}
-        ${hole_for_buttons}
         ${pins('-', '')}
         ${pins('', '-')}
         )
@@ -97,7 +88,6 @@ module.exports = {
     } else {
       return `
         ${standard}
-        ${hole_for_buttons}
         ${pins('-', '')}
         )
         `

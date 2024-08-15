@@ -175,9 +175,9 @@ outlines:
   board:
     - what: rectangle
       where: matrix_index_home
-      size: [83, 44]
+      size: [83, 45]
       adjust:
-        shift: [3,0]
+        shift: [3,1]
       corner: px
       bound: true
     - what: rectangle
@@ -206,13 +206,13 @@ outlines:
       fillet: 1
       points:
         - ref: matrix_outer_top
-          shift: [-0.5 kx, 0.5 ky]
+          shift: [-0.5 kx - 0.5, 0.5 ky + 0.75]
         - ref: matrix_pinky_top
-          shift: [0.5 kx + 2, 0.5 ky]
+          shift: [0.5 kx + 2, 0.5 ky + 0.75]
         - ref: matrix_pinky_bottom
-          shift: [0.5 kx, -0.5 ky - 2.5]
+          shift: [0.5 kx, -0.5 ky - 2]
         - ref: matrix_outer_bottom
-          shift: [-0.5 kx, -0.5 ky - 2.5]
+          shift: [-0.5 kx - 0.5, -0.5 ky - 2]
   combo:
     - name: board
     - operation: stack
@@ -252,12 +252,14 @@ pcbs:
         params:
           reversible: true
           hotswap: true
+          include_keycap: true
           from: "{{column_net}}"
           to: "{{colrow}}"
       diode:
-        what: diode
+        what: diode_tht_sod123
         where: key
         params:
+          reversible: true
           from: "{{colrow}}"
           to: "{{row_net}}"
         adjust:
@@ -280,7 +282,7 @@ pcbs:
           P9: R6
           P10: R7
       scrollwheel:
-        what: rotary_encoder_EVQWGD001
+        what: scrollwheel_updated
         where: [scrollwheel]
         params:
           from: "{{column_net}}"
@@ -293,13 +295,20 @@ pcbs:
         what: shkra_boss
         where: [scrollwheel]
         adjust:
-          shift: [3, 0]
+          shift: [1, 0]
         params:
           side: B
+          A: "{{colrow}}"
+          B: "{{colrow}}"
+          C: "{{colrow}}"
+          D: "{{colrow}}"
+          E: "{{colrow}}"
+          F: "{{colrow}}"
       scroll_diode:
-        what: diode
-        where: [scrollwheel]
+        what: diode_tht_sod123
+        where: scrollwheel
         params:
+          reversible: true
           from: "{{colrow}}"
           to: "{{row_net}}"
         adjust:
@@ -320,4 +329,21 @@ pcbs:
           shift: [-0.25 kx, 0.5 ky]
         params:
           text: "JLCJLCJLCJLC"
-      
+      # mcu_via_0:
+      #   what: simple_via
+      #   where: mcu
+      #   # adjust:
+      #   #   shift: [0,3]
+      #   params:
+      #     net: P18
+      # jumper_l:
+      #   what: jumper
+      #   adjust:
+      #     ref:
+      #       - matrix_inner_bottom
+      #     shift: [25, -6]
+      #     rotate: 270
+      #   params:
+      #     side: B
+      #     from: Bplus
+      #     to: RAW

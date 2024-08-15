@@ -2,6 +2,12 @@ module.exports = {
   params: {
     designator: "SKR",
     side: 'F',
+    A: undefined,
+    B: undefined,
+    C: undefined,
+    D: undefined,
+    E: undefined,
+    F: undefined,
   },
   body: (p) => {
     const base = `
@@ -49,17 +55,17 @@ module.exports = {
   (fp_circle (center 0 0) (end 1.5 0)
     (stroke (width 0.12) (type solid)) (fill none) (layer "Cmts.User") (tstamp 42e788d0-0040-4215-a200-6bc507330cd4))
   (fp_rect (start 4.6 4.6) (end -4.6 -4.6)
-    (stroke (width 0.12) (type default)) (fill none) (layer "F.CrtYd") (tstamp 971325ca-d13b-4001-a5ff-9dec6d3316fe))
-  (pad "" smd rect (at -2.863782 2.863782 315) (size 2 1.8) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp 77d6f75f-42ce-4779-8608-e7016396302e))
+    (stroke (width 0.12) (type default)) (fill none) (layer "${p.side}.CrtYd") (tstamp 971325ca-d13b-4001-a5ff-9dec6d3316fe))
+  (pad "" smd rect (at -2.863782 2.863782 315) (size 2 1.8) (layers "${p.side}.Cu" "${p.side}.Paste" "${p.side}.Mask") (tstamp 77d6f75f-42ce-4779-8608-e7016396302e))
   (pad "" np_thru_hole circle (at -1.343503 1.343503 315) (size 1.05 1.05) (drill 1.05) (layers "*.Mask") (tstamp 796ab898-d2fe-4bf9-a9a4-426540fa21b8))
   (pad "" np_thru_hole circle (at 1.343503 -1.343503 315) (size 0.75 0.75) (drill 0.75) (layers "*.Mask") (tstamp c17fef39-e932-4e39-bf44-41c1d0c08e68))
-  (pad "" smd rect (at 2.863782 -2.863782 315) (size 2 1.8) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp ea315f62-a3fe-4896-862b-4eacd28cd3b9))
-  (pad "1" smd rect (at -1.52028 -3.535534 315) (size 1.35 1) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp eeb237ef-879c-4d75-89a5-301b85668a12))
-  (pad "2" smd rect (at -2.527907 -2.527907 315) (size 1.35 1) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp 92927aa9-5cad-4113-ba3b-d71136ee1617))
-  (pad "3" smd rect (at -3.535534 -1.52028 315) (size 1.35 1) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp b0575496-a371-48d1-ac4a-6dea742687c9))
-  (pad "4" smd rect (at 3.535534 1.52028 315) (size 1.35 1) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp 56a64cd4-5750-42a5-bee5-82be3a7da7f4))
-  (pad "5" smd rect (at 2.527907 2.527907 315) (size 1.35 1) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp d7dc3796-c221-4bef-a29d-5a17a8beb884))
-  (pad "6" smd rect (at 1.52028 3.535534 315) (size 1.35 1) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp b281c47a-92d3-4184-b790-e50cf2fe0a6a))
+  (pad "" smd rect (at 2.863782 -2.863782 315) (size 2 1.8) (layers "${p.side}.Cu" "${p.side}.Paste" "${p.side}.Mask") (tstamp ea315f62-a3fe-4896-862b-4eacd28cd3b9))
+  (pad "1" smd rect (at -1.52028 -3.535534 315) (size 1.35 1) (layers "${p.side}.Cu" "${p.side}.Paste" "${p.side}.Mask") ${p.A.str})
+  (pad "2" smd rect (at -2.527907 -2.527907 315) (size 1.35 1) (layers "${p.side}.Cu" "${p.side}.Paste" "${p.side}.Mask") ${p.B.str})
+  (pad "3" smd rect (at -3.535534 -1.52028 315) (size 1.35 1) (layers "${p.side}.Cu" "${p.side}.Paste" "${p.side}.Mask") ${p.C.str})
+  (pad "4" smd rect (at 3.535534 1.52028 315) (size 1.35 1) (layers "${p.side}.Cu" "${p.side}.Paste" "${p.side}.Mask") ${p.D.str})
+  (pad "5" smd rect (at 2.527907 2.527907 315) (size 1.35 1) (layers "${p.side}.Cu" "${p.side}.Paste" "${p.side}.Mask") ${p.E.str})
+  (pad "6" smd rect (at 1.52028 3.535534 315) (size 1.35 1) (layers "${p.side}.Cu" "${p.side}.Paste" "${p.side}.Mask") ${p.F.str})
 )
     `;
     return base;
