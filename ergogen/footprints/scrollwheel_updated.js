@@ -34,12 +34,6 @@ module.exports = {
     const standard = `
       (module RollerEncoder_Panasonic_EVQWGD001 (layer F.Cu) (tedit 6040A10C)
       ${p.at /* parametric position */}   
-      (fp_text reference REF** (at 0 0 ${
-        p.rot
-      }) (layer F.Fab) (effects (font (size 1 1) (thickness 0.15))))
-      (fp_text value RollerEncoder_Panasonic_EVQWGD001 (at -0.1 9 ${
-        p.rot
-      }) (layer F.Fab) (effects (font (size 1 1) (thickness 0.15))))
       
       ${"" /* corner marks */}
       (fp_line (start -8.4 -6.4) (end 8.4 -6.4) (layer F.SilkS) (width 0.12))
@@ -51,22 +45,23 @@ module.exports = {
       (fp_line (start 8.4 6.4) (end 8.4 -7.4) (layer B.SilkS) (width 0.12))
       (fp_line (start 8.4 -7.4) (end -8.4 -7.4) (layer B.SilkS) (width 0.12))
       (fp_line (start -8.4 -7.4) (end -8.4 6.4) (layer B.SilkS) (width 0.12))
-
-      (fp_text user "Scrollwheel" (at 0 0 ${
-        p.rot + 90
-      }) (layer F.SilkS knockout) (effects (font (size 1.0 1.0) (thickness 0.15))))
-      (fp_text user "EVQWGD001" (at 1.75 0 ${
-        p.rot + 90
-      }) (layer F.SilkS) (effects (font (size 1.0 1.0) (thickness 0.15))))
-
     `;
-    function pins(def_neg, def_pos) {
-      return `
+    function pins(def_neg, def_pos, reverse) {
+      let pins = `
         ${"" /* edge cuts */}
         (fp_line (start ${def_pos}9.8 7.3) (end ${def_pos}9.8 -7.3) (layer Edge.Cuts) (width 0.15))
         (fp_line (start ${def_pos}7.4 -7.3) (end ${def_pos}7.4 7.3) (layer Edge.Cuts) (width 0.15))
         (fp_line (start ${def_pos}9.5 -7.6) (end ${def_pos}7.7 -7.6) (layer Edge.Cuts) (width 0.15))
         (fp_line (start ${def_pos}7.7 7.6) (end ${def_pos}9.5 7.6) (layer Edge.Cuts) (width 0.15))
+
+        (fp_arc (start ${def_pos}7.4 -7.3) (mid ${def_pos}7.487868 -7.512132) (end ${def_pos}7.7 -7.6)
+          (stroke (width 0.15) (type solid)) (layer "Edge.Cuts")(uuid "13a18c5b-d79f-4079-adf1-7b297e7800f6"))
+        (fp_arc (start ${def_pos}7.7 7.6) (mid ${def_pos}7.487868 7.512132) (end ${def_pos}7.4 7.3)
+          (stroke (width 0.15) (type solid)) (layer "Edge.Cuts")(uuid "709b3105-79cf-437b-bca6-497a3f4c921d"))
+        (fp_arc (start ${def_pos}9.5 -7.6) (mid ${def_pos}9.712132 -7.512132) (end ${def_pos}9.8 -7.3)
+          (stroke (width 0.15) (type solid)) (layer "Edge.Cuts")(uuid "4d5b7ee7-4c18-4d6f-9fd7-2f72997f8d55"))
+        (fp_arc (start ${def_pos}9.8 7.3) (mid ${def_pos}9.712132 7.512132) (end ${def_pos}9.5 7.6)
+          (stroke (width 0.15) (type solid)) (layer "Edge.Cuts")(uuid "10249e58-bf5f-4c93-9159-4e2bfecf69cf"))
 
         ${"" /* pins */}
         (pad S1 thru_hole circle (at ${def_neg}6.85 -6.2 ${
@@ -88,14 +83,23 @@ module.exports = {
         p.rot
       }) (size 1.6 1.6) (drill 0.9) (layers *.Cu *.Mask) ${p.D.str})
 
+      ${'' /* stabilizer */}
+      (pad "" np_thru_hole circle (at ${def_neg}5.625 6.3 ${p.r}) (size 1.5 1.5) (drill 1.5) (layers *.Cu *.Mask))
+      `;
+
+      if (reverse) {
+        pins += `
         ${"" /* mirror pins */}  
         (pad S1 thru_hole circle (at ${def_neg}6.85 6.2 ${
-        p.rot
-      }) (size 1.6 1.6) (drill 0.9) (layers *.Cu *.Mask) ${p.from.str})
+          p.rot
+        }) (size 1.6 1.6) (drill 0.9) (layers *.Cu *.Mask) ${p.from.str})
         (pad S2 thru_hole circle (at ${def_neg}5 6.2 ${
-        p.rot
-      }) (size 1.6 1.6) (drill 0.9) (layers *.Cu *.Mask) ${p.to.str})
-      `;
+          p.rot
+        }) (size 1.6 1.6) (drill 0.9) (layers *.Cu *.Mask) ${p.to.str})
+        `;
+      }
+
+      return pins;
     }
     if (p.reverse) {
       return `
@@ -111,8 +115,3 @@ module.exports = {
     }
   },
 };
-
-// (fp_arc (start ${def_pos}7.7 7.3) (end ${def_pos}7.4 7.3) (angle ${def_neg}90) (layer Edge.Cuts) (width 0.15))
-// (fp_arc (start ${def_pos}9.5 7.3) (end ${def_pos}9.5 7.6) (angle ${def_neg}90) (layer Edge.Cuts) (width 0.15))
-// (fp_arc (start ${def_pos}7.7 -7.3) (end ${def_pos}7.7 -7.6) (angle ${def_neg}90) (layer Edge.Cuts) (width 0.15))
-// (fp_arc (start ${def_pos}9.5 -7.3) (end ${def_pos}9.8 -7.3) (angle ${def_neg}90) (layer Edge.Cuts) (width 0.15))
