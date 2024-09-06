@@ -24,7 +24,7 @@ switch.
 * 2x THT HDMI Sockets (2row)
 * 8x Bumpons
 * 1x SKRHADE010 5-way switch - You can use other variants, those have guiding
-  bosses at the bottom.
+  bosses at the bottom (See "Known issues").
 * 1x EVQWGD001 rotary encoder
 * 40x 1U Keycaps, 2x 1,5U Keycaps (MX-Compatible) - Used here are Nuphy Coast
   Twilight nSA keycaps.
@@ -41,6 +41,8 @@ I created a QMK fork that you can find [here]().
 * The solderpads you have to solder to route the individual halves correctly
   are directly under the HDMI sockets. This is a little annoying, I'll correct
   this in a future release. Don't use too much solder :)
+* The guide bosses of the 5-way switch have the wrong orientation - Please cut
+  them off or use SKRHACE010 without guide bosses and orient correctly.
 
 ## Inspiration
 
