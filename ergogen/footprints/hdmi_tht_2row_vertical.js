@@ -1,3 +1,11 @@
+// Copyright (c) 2024 archnode
+//
+// SPDX-License-Identifier: CC-BY-NC-SA-4.0
+//
+// To view a copy of this license, visit http://creativecommons.org/licenses/by-nc-sa/4.0/
+//
+// Authors: @archnode
+
 module.exports = {
   params: {
     designator: "HDMI",

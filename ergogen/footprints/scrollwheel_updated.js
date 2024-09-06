@@ -1,5 +1,7 @@
 // Panasonic EVQWGD001 horizontal rotary encoder
 //
+// Slight changes to the original footprint from ergogen.
+//
 //   __________________
 //  (f) (t)         | |
 //  | (1)           | |

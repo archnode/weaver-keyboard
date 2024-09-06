@@ -268,7 +268,7 @@ pcbs:
           GP7: SCR1
           GP8: SCR2
       ks33_hotswap:
-        what: switch_gateron_ks27_ks33
+        what: ceoloide/switch_gateron_ks27_ks33
         where: key
         params:
           reversible: true
@@ -279,7 +279,7 @@ pcbs:
           from: "{{colrow}}"
           to: "{{column_net}}"
       diode:
-        what: diode_tht_sod123
+        what: ceoloide/diode_tht_sod123
         where: key
         params:
           reversible: true
@@ -418,7 +418,7 @@ pcbs:
           C: SCR1
           D: undefined
       scrollwheel_diode:
-        what: diode_tht_sod123
+        what: ceoloide/diode_tht_sod123
         where: scrollwheel
         params:
           side: B
@@ -441,7 +441,7 @@ pcbs:
           E: 5WAY
           F: C5
       5way_diode:
-        what: diode_tht_sod123
+        what: ceoloide/diode_tht_sod123
         where: scrollwheel
         params:
           side: F
@@ -466,7 +466,7 @@ pcbs:
         adjust:
           shift: [9.5, -3]
       kbd_label:
-        what: utility_text
+        what: ceoloide/utility_text
         where: matrix_ring_bottom
         params:
           text: "Weaver v0.1 by archnode"
@@ -474,7 +474,7 @@ pcbs:
         adjust:
           shift: [2.5, -10.75]
       weaver_slogan:
-        what: utility_text
+        what: ceoloide/utility_text
         where: scrollwheel
         params:
           text: "What wicked webs\\nwe unweave ..."
@@ -485,7 +485,7 @@ pcbs:
           rotate: 5
           shift: [-4, -10.75]
       jlc_order_number:
-        what: utility_text
+        what: ceoloide/utility_text
         where: matrix_ring_home
         params:
           text: "JLCJLCJLCJLC"
