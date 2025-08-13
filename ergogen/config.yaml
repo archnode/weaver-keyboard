@@ -108,25 +108,31 @@ points:
           - thumb_key
       anchor:
         ref: matrix_index_bottom
-        shift: [0, -kp]
+        shift: [ks / 2 - 4.5 , -kp - 2.5]
       columns:
-        near:
+        first:
           key:
+            shift: [0, -2.25]
+            rotate: 12
             column_net: C2
-        mid:
-          key:
-            splay: -30
-            column_net: C3
-            stagger: -6
-            spread: ks + 3
-        far:
-          key:
-            height: 1.5 ky
-            splay: 0
-            # rotate: 45
-            column_net: C4
-            stagger: -0.25 ky
             spread: ks
+        second:
+          key:
+            column_net: C3
+            spread: ks + 2.25
+        third:
+          key:
+            column_net: C3
+            shift: [0, -2.25]
+            splay: -12
+            spread: ks + 2.5
+        fourth:
+          key:
+            shift: [0, -8.75]
+            height: 1.5 ky
+            splay: -5
+            column_net: C4
+            spread: ks + 2
             tags:
               - key
               - thumb_key
@@ -145,32 +151,32 @@ points:
             width: mcu_height  # footprint width/height unintuitive
             height: mcu_width
             rotate: 0
-            shift: [kx / 2 + mcu_padding, -mcu_width/2 + 1.45]
+            shift: [kx / 2 + mcu_padding, ky / 2 - mcu_height - 0.25]
 
-    hdmi:
+    rj_45:
       anchor:
         ref: matrix_inner_home
       columns:
-        hdmi:
+        rj_45:
           key:
-            width: 10  # footprint width/height unintuitive
-            height: 12
-            shift: [kx / 2 + mcu_padding + 12.5, -12]
+            # width: 10  # footprint width/height unintuitive
+            # height: 12
+            shift: [kx / 2 + mcu_padding + 14.25, -12]
 
-    scrollwheel:
-      anchor:
-        ref: matrix_inner_bottom
-      columns:
-        scrollwheel:
-          key:
-            tags: [scrollwheel]
-            shift: [kx + mcu_padding, -4.5]
-            column_net: C5
-            width: scrollwheel_width
-            height: scrollwheel_height
-      rows:
-        scrollwheel:
-          row_net: R3
+    # scrollwheel:
+    #   anchor:
+    #     ref: matrix_inner_bottom
+    #   columns:
+    #     scrollwheel:
+    #       key:
+    #         tags: [scrollwheel]
+    #         shift: [kx + mcu_padding, -4.5]
+    #         column_net: C5
+    #         width: scrollwheel_width
+    #         height: scrollwheel_height
+    #   rows:
+    #     scrollwheel:
+    #       row_net: R3
 
 outlines:
   keys:
@@ -180,33 +186,50 @@ outlines:
       bound: false
       corner: 0
   board:
-    - what: rectangle
-      where: matrix_index_home
-      size: [83, 45]
-      adjust:
-        shift: [3,1]
-      corner: px
+    - what: polygon
+      operation: add
       bound: true
-    - what: rectangle
-      where: thumbfan_near_home
-      size: [64, 30]
-      adjust:
-        shift: [64 / 2 - kx / 2, 30 / 2 - ky / 2]
-      corner: px
+      fillet: 1
+      points:
+        - ref: matrix_pinky_top
+          shift: [0.5 kx - 0.25, 0.5 ky + 0.65]
+        - ref: matrix_ring_top
+          shift: [-0.5 kx - 0.5, 0.5 ky + 0.65]
+        - ref: matrix_middle_top
+          shift: [-0.5 kx - 0.25, 0.5 ky + 0.65]
+        - ref: matrix_middle_top
+          shift: [0.5 kx + 0.25, 0.5 ky + 0.65]
+        - ref: matrix_index_top
+          shift: [0.5 kx, 0.5 ky + 0.65]
+        - ref: matrix_inner_top
+          shift: [-0.5 kx + 2, 0.5 ky + 0.75]
+        - ref: matrix_inner_top
+          shift: [1.75 kx + 1.25, 0.5 ky + 0.75]
+        - ref: matrix_inner_bottom
+          shift: [1.75 kx + 1.25, -0.5 ky - 0.75]
+        - ref: matrix_ring_bottom
+          shift: [-0.5 kx - 0.25, -0.5 ky - 3]
+    # Thumbfan Plate
+    - what: polygon
+      operation: add
       bound: true
-    - what: rectangle
-      where: "thumb_key"
-      size: [kx + px, ky + py]
-      bound: true
-      corner: px
-    - what: rectangle
-      where: thumbfan_far_home
-      # size: [kx + px, 1.5 ky + py]
-      size: [kx + px, 1.5 ky + py + 5]
-      adjust:
-        shift: [0, 2.5]
-      bound: true
-      corner: px
+      fillet: 1
+      points:
+        - ref: thumbfan_first_home
+          shift: [-0.5 kx - 0.5, 0.5 ky + 5]
+        - ref: thumbfan_second_home
+          shift: [-0.5 kx - 24.75, 0.5 ky + 20]
+        - ref: thumbfan_second_home
+          shift: [0.5 kx + 15.75, 0.5 ky + 20]
+        - ref: thumbfan_second_home
+          shift: [0.5 kx + 15.75, 0.5 ky - 0.2]
+        - ref: thumbfan_fourth_home
+          shift: [0.5 kx + 0.25, 0.75 ky + 2.25]
+        - ref: thumbfan_fourth_home
+          shift: [0.5 kx + 0.25, -0.75 ky - 2.25]
+        - ref: thumbfan_first_home
+          shift: [-0.5 kx - 0.25, -0.5 ky - 0.75]
+    # Outer rows
     - what: polygon
       operation: add
       bound: true
@@ -302,169 +325,20 @@ pcbs:
           net: "{{colrow}}"
         adjust:
           shift: [-7,1]
-      hdmi_socket:
-        what: hdmi_tht_2row_vertical
-        where:
-          - ref: hdmi_hdmi
-            shift: [case_wall_thickness + pcb_to_case_wall_tolerance, 0]
-            rotate: 90
-      jumper_col_0:
-        what: jumper_updated
-        where:
-          - ref: hdmi_hdmi
-            shift: [-1.25, 12.5]
-        params:
-          side: F
-          from: C0
-          to: HDMI_19
-      jumper_col_1:
-        what: jumper_updated
-        where:
-          - ref: hdmi_hdmi
-            shift: [-1.25, 10.75]
-        params:
-          side: F
-          from: C1
-          to: HDMI_17
-      jumper_col_2:
-        what: jumper_updated
-        where:
-          - ref: hdmi_hdmi
-            shift: [-1.25, 9]
-        params:
-          side: F
-          from: C2
-          to: HDMI_15
-      jumper_col_3:
-        what: jumper_updated
-        where:
-          - ref: hdmi_hdmi
-            shift: [-1.25, 7.25]
-        params:
-          side: F
-          from: C3
-          to: HDMI_13
-      jumper_col_4:
-        what: jumper_updated
-        where:
-          - ref: hdmi_hdmi
-            shift: [-1.25, 5.5]
-        params:
-          side: F
-          from: C4
-          to: HDMI_11
-      jumper_col_5:
-        what: jumper_updated
-        where:
-          - ref: hdmi_hdmi
-            shift: [-1.25, 3.75]
-        params:
-          side: F
-          from: C5
-          to: HDMI_9
-      jumper_5way:
-        what: jumper_updated
-        where:
-          - ref: hdmi_hdmi
-            shift: [4, 9]
-        params:
-          side: F
-          from: HDMI_10
-          to: 5WAY
-      jumper_row_4:
-        what: jumper_updated
-        where:
-          - ref: hdmi_hdmi
-            shift: [4, 7.25]
-        params:
-          side: F
-          from: HDMI_8
-          to: R4
-      jumper_row_5:
-        what: jumper_updated
-        where:
-          - ref: hdmi_hdmi
-            shift: [4, 5.5]
-        params:
-          side: F
-          from: HDMI_6
-          to: R5
-      jumper_row_6:
-        what: jumper_updated
-        where:
-          - ref: hdmi_hdmi
-            shift: [4, 3.75]
-        params:
-          side: F
-          from: HDMI_4
-          to: R6
-      jumper_row_7:
-        what: jumper_updated
-        where:
-          - ref: hdmi_hdmi
-            shift: [4, 2]
-        params:
-          side: F
-          from: HDMI_2
-          to: R7
-      scrollwheel:
-        what: scrollwheel_updated
-        where: [scrollwheel]
-        params:
-          from: "{{column_net}}"
-          to: "{{colrow}}"
-          A: SCR2
-          B: GND
-          C: SCR1
-          D: undefined
-      scrollwheel_diode:
-        what: ceoloide/diode_tht_sod123
-        where: scrollwheel
-        params:
-          side: B
-          reversible: false
-          from: "{{colrow}}"
-          to: "{{row_net}}"
+      # jumper_col_0:
+      #   what: jumper_updated
+      #   where:
+      #     - ref: hdmi_hdmi
+      #       shift: [-1.25, 12.5]
+      #   params:
+      #     side: F
+      #     from: C0
+      #     to: HDMI_19
+      rj45_socket:
+        what: RJ_45_modular_8P8C
+        where: rj_45_rj_45
         adjust:
-          shift: [-6, 9.5]
-      switch_5way:
-        what: shkra_boss
-        where: [scrollwheel]
-        adjust:
-          shift: [1, 0]
-        params:
-          side: B
-          A: C0
-          B: C1
-          C: C2
-          D: C3
-          E: 5WAY
-          F: C5
-      5way_diode:
-        what: ceoloide/diode_tht_sod123
-        where: scrollwheel
-        params:
-          side: F
-          reversible: false
-          from: 5WAY
-          to: 5WAY_R
-        adjust:
-          shift: [9.5, 0]
           rotate: -90
-      5way_diode_via_1:
-        what: simple_via
-        where: scrollwheel
-        params:
-          net: 5WAY_R
-        adjust:
-          shift: [9.5, 3]
-      5way_diode_via_2:
-        what: simple_via
-        where: scrollwheel
-        params:
-          net: 5WAY
-        adjust:
-          shift: [9.5, -3]
       kbd_label:
         what: ceoloide/utility_text
         where: matrix_ring_bottom
@@ -492,105 +366,15 @@ pcbs:
           height: 0.75
         adjust:
           shift: [0, 0.5 ky]
-      back_jumper_col_0:
-        what: jumper_updated
-        where:
-          - ref: hdmi_hdmi
-            shift: [-1.25, 2]
-        params:
-          side: B
-          from: C0
-          to: HDMI_1
-      back_jumper_col_1:
-        what: jumper_updated
-        where:
-          - ref: hdmi_hdmi
-            shift: [-1.25, 3.75]
-        params:
-          side: B
-          from: C1
-          to: HDMI_3
-      back_jumper_col_2:
-        what: jumper_updated
-        where:
-          - ref: hdmi_hdmi
-            shift: [-1.25, 5.5]
-        params:
-          side: B
-          from: C2
-          to: HDMI_5
-      back_jumper_col_3:
-        what: jumper_updated
-        where:
-          - ref: hdmi_hdmi
-            shift: [-1.25, 7.25]
-        params:
-          side: B
-          from: C3
-          to: HDMI_7
-      back_jumper_col_4:
-        what: jumper_updated
-        where:
-          - ref: hdmi_hdmi
-            shift: [-1.25, 9]
-        params:
-          side: B
-          from: C4
-          to: HDMI_9
-      back_jumper_col_5:
-        what: jumper_updated
-        where:
-          - ref: hdmi_hdmi
-            shift: [-1.25, 10.75]
-        params:
-          side: B
-          from: C5
-          to: HDMI_11
-      back_jumper_5way:
-        what: jumper_updated
-        where:
-          - ref: hdmi_hdmi
-            shift: [4, 5.5]
-        params:
-          side: B
-          from: HDMI_10
-          to: 5WAY_R
-      back_jumper_row_4:
-        what: jumper_updated
-        where:
-          - ref: hdmi_hdmi
-            shift: [4, 7.25]
-        params:
-          side: B
-          from: HDMI_12
-          to: R0
-      back_jumper_row_5:
-        what: jumper_updated
-        where:
-          - ref: hdmi_hdmi
-            shift: [4, 9]
-        params:
-          side: B
-          from: HDMI_14
-          to: R1
-      back_jumper_row_6:
-        what: jumper_updated
-        where:
-          - ref: hdmi_hdmi
-            shift: [4, 10.75]
-        params:
-          side: B
-          from: HDMI_16
-          to: R2
-      back_jumper_row_7:
-        what: jumper_updated
-        where:
-          - ref: hdmi_hdmi
-            shift: [4, 12.5]
-        params:
-          side: B
-          from: HDMI_18
-          to: R3
+      # back_jumper_col_0:
+      #   what: jumper_updated
+      #   where:
+      #     - ref: hdmi_hdmi
+      #       shift: [-1.25, 2]
+      #   params:
+      #     side: B
+      #     from: C0
+      #     to: HDMI_1
       row_via_R0:
         what: simple_via
         where:
@@ -619,48 +403,48 @@ pcbs:
             shift: [kx / 2 - 2, ky / 2 - 4]
         params:
           net: R3
-      col_via_C0:
-        what: simple_via
-        where:
-          - ref: hdmi_hdmi
-            shift: [-11, 10]
-        params:
-          net: C0
-      col_via_C1:
-        what: simple_via
-        where:
-          - ref: hdmi_hdmi
-            shift: [-10, 10]
-        params:
-          net: C1
-      col_via_C2:
-        what: simple_via
-        where:
-          - ref: hdmi_hdmi
-            shift: [-9, 10]
-        params:
-          net: C2
-      col_via_C3:
-        what: simple_via
-        where:
-          - ref: hdmi_hdmi
-            shift: [-8, 10]
-        params:
-          net: C3
-      col_via_C4:
-        what: simple_via
-        where:
-          - ref: hdmi_hdmi
-            shift: [-7, 10]
-        params:
-          net: C4
-      col_via_C5:
-        what: simple_via
-        where:
-          - ref: hdmi_hdmi
-            shift: [-6, 10]
-        params:
-          net: C5
+      # col_via_C0:
+      #   what: simple_via
+      #   where:
+      #     - ref: hdmi_hdmi
+      #       shift: [-11, 10]
+      #   params:
+      #     net: C0
+      # col_via_C1:
+      #   what: simple_via
+      #   where:
+      #     - ref: hdmi_hdmi
+      #       shift: [-10, 10]
+      #   params:
+      #     net: C1
+      # col_via_C2:
+      #   what: simple_via
+      #   where:
+      #     - ref: hdmi_hdmi
+      #       shift: [-9, 10]
+      #   params:
+      #     net: C2
+      # col_via_C3:
+      #   what: simple_via
+      #   where:
+      #     - ref: hdmi_hdmi
+      #       shift: [-8, 10]
+      #   params:
+      #     net: C3
+      # col_via_C4:
+      #   what: simple_via
+      #   where:
+      #     - ref: hdmi_hdmi
+      #       shift: [-7, 10]
+      #   params:
+      #     net: C4
+      # col_via_C5:
+      #   what: simple_via
+      #   where:
+      #     - ref: hdmi_hdmi
+      #       shift: [-6, 10]
+      #   params:
+      #     net: C5
       mounting_hole_1:
         what: mountinghole
         where:
@@ -675,29 +459,34 @@ pcbs:
         what: mountinghole
         where:
           - ref: matrix_ring_top
-            shift: [3, ky / 2 + 1.75]
+            shift: [7, ky / 2 + 1.25]
       mounting_hole_4:
         what: mountinghole
         where:
           - ref: matrix_middle_bottom
-            shift: [-kx/2 + 3, -ky / 2 - 2.5]
+            shift: [0, -ky / 2 - 2]
       mounting_hole_5:
         what: mountinghole
         where:
-          - ref: matrix_inner_top
-            shift: [6, ky / 2 + 3.75]
+          - ref: matrix_index_top
+            shift: [kx / 2 - 0.75, ky / 2 - 2.75]
       mounting_hole_6:
         what: mountinghole
         where:
-          - ref: thumbfan_near_home
-            shift: [kx / 2 + 3, ky / 4 - 2.5]
+          - ref: thumbfan_first_home
+            shift: [3, -ky / 2 - 2.5]
       mounting_hole_7:
         what: mountinghole
         where:
-          - ref: thumbfan_far_home
-            shift: [kx / 2 - 4.5, ky / 2 + 2]
+          - ref: thumbfan_fourth_home
+            shift: [kx / 2 - 3.5, ky / 2 + 3.5]
       mounting_hole_8:
         what: mountinghole
         where:
-          - ref: mcu_mcu
-            shift: [mcu_width, -3.75]
+          - ref: thumbfan_fourth_home
+            shift: [kx / 2 - 3.5, -ky / 2 - 3.5]
+      mounting_hole_9:
+        what: mountinghole
+        where:
+          - ref: matrix_inner_home
+            shift: [kx / 2 + 21.25, 1]

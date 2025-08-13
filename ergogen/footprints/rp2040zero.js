@@ -48,7 +48,7 @@ module.exports = {
       (fp_line (start 5.83 -25.45) (end 14.46 -25.45) (layer F.Fab) (width 0.1))
     `
 
-    function pins(def_neg, def_pos) {
+    function pins(_def_neg, _def_pos) {
       return `
         ${'' /* actual pins */}
         (pad 1 thru_hole roundrect (at 17.78 -22.86 ${p.rot}) (size 2.6 1.6) (drill 1.0922 (offset 0.6 0)) (layers *.Cu *.Mask) (roundrect_rratio 0.25) ${p.GP0.str})

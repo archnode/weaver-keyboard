@@ -106,7 +106,6 @@ module.exports = {
     if (p.reverse) {
       return `
       ${standard}
-      ${pins("-", "")}
       ${pins("", "-")})
       `;
     } else {
