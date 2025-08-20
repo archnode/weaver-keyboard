@@ -389,6 +389,7 @@ pcbs:
         adjust:
           rotate: -90
         params:
+          reversible: true
           NP7: C3
           NP6: C4
           NP5: C5
