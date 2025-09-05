@@ -313,13 +313,13 @@ pcbs:
           GP15: R1
           GP14: R2
           GP13: R3
-          GP12: C3
-          GP11: C4
-          GP10: C5
+          GP12: R7
+          GP11: R6
+          GP10: R5
           GP9: R4
-          GP8: R5
-          GP7: R6
-          GP6: R7
+          GP8: C5
+          GP7: C4
+          GP6: C3
           GP0: SROT
           GP1: ROT2
           GP2: ROT1
@@ -434,7 +434,7 @@ pcbs:
         params:
           side: F
           from: C0
-          to: C3
+          to: R7
       jumper_col_1:
         what: jumper_updated
         where:
@@ -443,7 +443,7 @@ pcbs:
         params:
           side: F
           from: C1
-          to: C4
+          to: R6
       jumper_col_2:
         what: jumper_updated
         where:
@@ -452,7 +452,7 @@ pcbs:
         params:
           side: F
           from: C2
-          to: C5
+          to: R5
       jumper_row_4:
         what: jumper_updated
         where:
@@ -470,7 +470,7 @@ pcbs:
         params:
           side: F
           from: R1
-          to: R5
+          to: C5
       jumper_row_6:
         what: jumper_updated
         where:
@@ -479,7 +479,7 @@ pcbs:
         params:
           side: F
           from: R2
-          to: R6
+          to: C4
       jumper_row_7:
         what: jumper_updated
         where:
@@ -488,35 +488,35 @@ pcbs:
         params:
           side: F
           from: R3
-          to: R7
-      # row_via_R0:
-      #   what: simple_via
-      #   where:
-      #     - ref: matrix_inner_home
-      #       shift: [kx / 2 - 2, ky / 2 - 1]
-      #   params:
-      #     net: R0
-      # row_via_R1:
-      #   what: simple_via
-      #   where:
-      #     - ref: matrix_inner_home
-      #       shift: [kx / 2 - 2, ky / 2 - 2]
-      #   params:
-      #     net: R1
-      # row_via_R2:
-      #   what: simple_via
-      #   where:
-      #     - ref: matrix_inner_home
-      #       shift: [kx / 2 - 2, ky / 2 - 3]
-      #   params:
-      #     net: R2
-      # row_via_R3:
-      #   what: simple_via
-      #   where:
-      #     - ref: matrix_inner_home
-      #       shift: [kx / 2 - 2, ky / 2 - 4]
-      #   params:
-      #     net: R3
+          to: C3
+      row_via_R0:
+        what: simple_via
+        where:
+          - ref: matrix_inner_top
+            shift: [kx / 2 - 3.5, 2]
+        params:
+          net: R0
+      row_via_R1:
+        what: simple_via
+        where:
+          - ref: matrix_inner_top
+            shift: [kx / 2 - 1.5, -ky / 2]
+        params:
+          net: R1
+      row_via_C0:
+        what: simple_via
+        where:
+          - ref: matrix_inner_top
+            shift: [kx / 2 - 1.5, -ky / 2 - 1.25]
+        params:
+          net: C0
+      row_via_C1:
+        what: simple_via
+        where:
+          - ref: matrix_inner_top
+            shift: [kx / 2 - 1.5, -ky / 2 - 2.5]
+        params:
+          net: C1
       # col_via_C0:
       #   what: simple_via
       #   where:
