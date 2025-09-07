@@ -313,13 +313,9 @@ pcbs:
           GP15: R1
           GP14: R2
           GP13: R3
-          GP12: R7
-          GP11: R6
-          GP10: R5
-          GP9: R4
-          GP8: C5
-          GP7: C4
-          GP6: C3
+          GP12: C5
+          GP11: C4
+          GP10: C3
           GP0: SROT
           GP1: ROT2
           GP2: ROT1
@@ -393,10 +389,10 @@ pcbs:
           NP7: C3
           NP6: C4
           NP5: C5
-          NP4: R4
-          NP3: R5
-          NP2: R6
-          NP1: R7
+          NP4: R0
+          NP3: R1
+          NP2: R2
+          NP1: R3
       kbd_label:
         what: ceoloide/utility_text
         where: matrix_ring_bottom
@@ -434,7 +430,7 @@ pcbs:
         params:
           side: F
           from: C0
-          to: R7
+          to: R3
       jumper_col_1:
         what: jumper_updated
         where:
@@ -443,7 +439,7 @@ pcbs:
         params:
           side: F
           from: C1
-          to: R6
+          to: R2
       jumper_col_2:
         what: jumper_updated
         where:
@@ -452,7 +448,7 @@ pcbs:
         params:
           side: F
           from: C2
-          to: R5
+          to: R1
       jumper_row_4:
         what: jumper_updated
         where:
@@ -461,7 +457,7 @@ pcbs:
         params:
           side: F
           from: R0
-          to: R4
+          to: R0
       jumper_row_5:
         what: jumper_updated
         where:
@@ -489,55 +485,34 @@ pcbs:
           side: F
           from: R3
           to: C3
-      row_via_R0:
-        what: simple_via
-        where:
-          - ref: matrix_inner_top
-            shift: [kx / 2 - 3.5, 2]
-        params:
-          net: R0
-      row_via_R1:
-        what: simple_via
-        where:
-          - ref: matrix_inner_top
-            shift: [kx / 2 - 1.5, -ky / 2]
-        params:
-          net: R1
-      row_via_C0:
-        what: simple_via
-        where:
-          - ref: matrix_inner_top
-            shift: [kx / 2 - 1.5, -ky / 2 - 1.25]
-        params:
-          net: C0
-      row_via_C1:
-        what: simple_via
-        where:
-          - ref: matrix_inner_top
-            shift: [kx / 2 - 1.5, -ky / 2 - 2.5]
-        params:
-          net: C1
-      # col_via_C0:
+      # row_via_R0:
       #   what: simple_via
       #   where:
       #     - ref: matrix_inner_top
-      #       shift: [kx / 2 -2, 4]
+      #       shift: [kx / 2 - 3.5, 2]
+      #   params:
+      #     net: R0
+      # row_via_R1:
+      #   what: simple_via
+      #   where:
+      #     - ref: matrix_inner_top
+      #       shift: [kx / 2 - 1.5, -ky / 2]
+      #   params:
+      #     net: R1
+      # row_via_C0:
+      #   what: simple_via
+      #   where:
+      #     - ref: matrix_inner_top
+      #       shift: [kx / 2 - 1.5, -ky / 2 - 1.25]
       #   params:
       #     net: C0
-      # col_via_C1:
+      # row_via_C1:
       #   what: simple_via
       #   where:
       #     - ref: matrix_inner_top
-      #       shift: [kx / 2 -2, 3]
+      #       shift: [kx / 2 - 1.5, -ky / 2 - 2.5]
       #   params:
       #     net: C1
-      # col_via_C2:
-      #   what: simple_via
-      #   where:
-      #     - ref: matrix_inner_top
-      #       shift: [kx / 2 -2, 2]
-      #   params:
-      #     net: C2
       mounting_hole_1:
         what: mountinghole
         where:
