@@ -139,8 +139,8 @@ points:
         second:
           key:
             column_net: C0
-            shift: [-0.25, -1.5]
-            splay: -16
+            shift: [-1.25, -1.5]
+            splay: -14
             spread: ks + 2.25     
             tags:
               - key
@@ -149,9 +149,9 @@ points:
         third:
           key:
             column_net: C1
-            shift: [-0.35, -6.5]
+            shift: [-1.5, -6.5]
             height: 1.25 ky
-            splay: -12
+            splay: -10
             spread: ks + 2.5
             tags:
               - diode
@@ -159,9 +159,9 @@ points:
               - key_1_25
         fourth:
           key:
-            shift: [-0.5, -12.25]
+            shift: [-2, -11.25]
             height: 1.5 ky
-            splay: -6
+            splay: -4
             column_net: C1
             spread: ks + 2
             tags:
@@ -192,7 +192,7 @@ points:
           key:
             # width: 10  # footprint width/height unintuitive
             # height: 12
-            shift: [kx / 2 + mcu_padding + 14.25, -6]
+            shift: [kx / 2 + mcu_padding + 14.25, -5.5]
 
     jumper:
       anchor:
@@ -251,15 +251,15 @@ outlines:
         - ref: thumbfan_third_home
           shift: [6, 0.5 ky + 2.5]
         - ref: thumbfan_fourth_home
-          shift: [0.5 kx + 1.75, 0.75 ky + 1.75]
+          shift: [0.5 kx + 1.5, 0.75 ky + 1.5]
         - ref: thumbfan_fourth_home
-          shift: [0.5 kx + 1.75, -0.75 ky - 1.75]
+          shift: [0.5 kx + 1.5, -0.75 ky - 1.5]
         - ref: thumbfan_fourth_home
-          shift: [-0.5 kx - 1.25, -0.75 ky - 1.75]
+          shift: [-0.5 kx - 0.75, -0.75 ky - 1.25]
         - ref: thumbfan_third_home
-          shift: [3.1, -0.5 ky - 2.5]
+          shift: [4, -0.5 ky - 3.25]
         - ref: thumbfan_first_home
-          shift: [0.5 kx, -0.5 ky - 0.75]
+          shift: [0.5 kx, -0.5 ky - 2.75]
         - ref: thumbfan_first_home
           shift: [-0.5 kx - 0.75, -0.5 ky - 0.75]
     # Outer rows
@@ -547,7 +547,7 @@ pcbs:
         what: ceoloide/rotary_encoder_ec11_ec12
         where:
           - ref: matrix_inner_bottom
-            shift: [kx + 3, -6.5]
+            shift: [kx + 2.5, -5.5]
         params:
           S1: SROT
           S2: GND

@@ -121,6 +121,13 @@ module.exports = {
       (layer "${p.side == 'B' ? 'F' : 'B'}.${p.include_silkscreen ? 'SilkS' : 'Fab'}")
       (effects (font (size 1 1) (thickness 0.15))${p.side == 'F' ? ' (justify mirror)' : ''})
     )`:''}
+   	(fp_line
+  		(start 7.62 -6.35)
+  		(end 7.62 -8.255)
+  		(stroke (width 0.15) (type solid))
+  		
+   	)
+    (fp_circle (center 0 0) (end 0 10) (stroke (width 0.1) (type solid)) (fill none) (layer "Dwgs.User"))
     (attr through_hole)
     (pad "A" thru_hole oval (at 2.5 ${p.encoder_pads_position} ${p.r}) (size 1.6 1.1) (drill oval 1 0.5) (layers "*.Cu" "*.Mask") ${p.A})
     (pad "B" thru_hole oval (at 0 ${p.encoder_pads_position} ${p.r}) (size 1.6 1.1) (drill oval 1 0.5) (layers "*.Cu" "*.Mask") ${p.B})
