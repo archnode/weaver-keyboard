@@ -149,9 +149,9 @@ points:
         third:
           key:
             column_net: C1
-            shift: [-1.5, -6.5]
+            shift: [-2, -5.5]
             height: 1.25 ky
-            splay: -10
+            splay: -8
             spread: ks + 2.5
             tags:
               - diode
@@ -159,9 +159,9 @@ points:
               - key_1_25
         fourth:
           key:
-            shift: [-2, -11.25]
+            shift: [-3.75, -5.5 - 0.125 ky]
             height: 1.5 ky
-            splay: -4
+            splay: 0
             column_net: C1
             spread: ks + 2
             tags:
@@ -192,7 +192,7 @@ points:
           key:
             # width: 10  # footprint width/height unintuitive
             # height: 12
-            shift: [kx / 2 + mcu_padding + 14.25, -5.5]
+            shift: [kx / 2 + mcu_padding + 15.25, -5.5]
 
     jumper:
       anchor:
@@ -238,31 +238,71 @@ outlines:
           shift: [kx / 2, -0.5 ky - 0.75]
         - ref: matrix_ring_bottom
           shift: [-0.5 kx - 0.25, -0.5 ky - 3]
-    # Thumbfan Plate
-    - what: polygon
+    # # Thumbfan Plate
+    # - what: polygon
+    #   operation: add
+    #   bound: true
+    #   fillet: 1
+    #   points:
+    #     - ref: thumbfan_first_home
+    #       shift: [-0.5 kx - 0.75, 0.5 ky + 5]
+    #     - ref: thumbfan_first_home
+    #       shift: [0.5 kx + 41.25, 0.5 ky + 2]
+    #     - ref: thumbfan_third_home
+    #       shift: [8, 0.5 ky + 2.5]
+    #     - ref: thumbfan_fourth_home
+    #       shift: [0.5 kx + 1.5, 0.75 ky + 1.5]
+    #     - ref: thumbfan_fourth_home
+    #       shift: [0.5 kx + 1.5, -0.75 ky - 1.5]
+    #     - ref: thumbfan_fourth_home
+    #       shift: [-0.5 kx - 0.75, -0.75 ky - 1.25]
+    #     - ref: thumbfan_third_home
+    #       shift: [4, -0.5 ky - 3.25]
+    #     - ref: thumbfan_first_home
+    #       shift: [0.5 kx, -0.5 ky - 2.75]
+    #     - ref: thumbfan_first_home
+    #       shift: [-0.5 kx - 0.75, -0.5 ky - 0.75]
+    # Outer rows
+    - what: rectangle
+      where:
+        - ref: matrix_inner_bottom
+          shift: [kx * 0.5 + 4, -15]
       operation: add
       bound: true
-      fillet: 1
-      points:
-        - ref: thumbfan_first_home
-          shift: [-0.5 kx - 0.75, 0.5 ky + 5]
-        - ref: thumbfan_first_home
-          shift: [0.5 kx + 41.25, 0.5 ky + 2]
+      size: [40,15]
+      corner: 0
+    - what: rectangle
+      where:
+        - ref: thumbfan_fourth_home
+          shift: [-7.75, -ky/2 + 0.675]
+          rotate: 22
+      operation: add
+      bound: true
+      size: [10,10]
+      corner: 1
+    - what: rectangle
+      where:
+        - ref: thumbfan_fourth_home
+      operation: add
+      bound: true
+      size: [kx + 1.5, ky * 1.5 + 1.5]
+      corner: 0
+    - what: rectangle
+      where:
         - ref: thumbfan_third_home
-          shift: [6, 0.5 ky + 2.5]
-        - ref: thumbfan_fourth_home
-          shift: [0.5 kx + 1.5, 0.75 ky + 1.5]
-        - ref: thumbfan_fourth_home
-          shift: [0.5 kx + 1.5, -0.75 ky - 1.5]
-        - ref: thumbfan_fourth_home
-          shift: [-0.5 kx - 0.75, -0.75 ky - 1.25]
-        - ref: thumbfan_third_home
-          shift: [4, -0.5 ky - 3.25]
+          shift: [-kx * 0.75, 0]
+      operation: add
+      bound: true
+      size: [kx * 3, ky * 1.25 + 1]
+      corner: 0
+    - what: rectangle
+      where:
         - ref: thumbfan_first_home
-          shift: [0.5 kx, -0.5 ky - 2.75]
-        - ref: thumbfan_first_home
-          shift: [-0.5 kx - 0.75, -0.5 ky - 0.75]
-    # Outer rows
+          # shift: [kx/2, ky/2]
+      operation: add
+      bound: true
+      size: [kx + 1.5, ky + 1.5]
+      corner: 0
     - what: polygon
       operation: add
       bound: true
@@ -426,7 +466,7 @@ pcbs:
         what: jumper_updated
         where:
           - ref: jumper
-            shift: [0, 12.5]
+            shift: [0, 14.5]
         params:
           side: F
           from: C0
@@ -435,7 +475,7 @@ pcbs:
         what: jumper_updated
         where:
           - ref: jumper
-            shift: [0, 10.25]
+            shift: [0, 12.25]
         params:
           side: F
           from: C1
@@ -444,7 +484,7 @@ pcbs:
         what: jumper_updated
         where:
           - ref: jumper
-            shift: [0, 8]
+            shift: [0, 10]
         params:
           side: F
           from: C2
@@ -453,7 +493,7 @@ pcbs:
         what: jumper_updated
         where:
           - ref: jumper
-            shift: [0, 5.75]
+            shift: [0, 7.75]
         params:
           side: F
           from: R0
@@ -462,7 +502,7 @@ pcbs:
         what: jumper_updated
         where:
           - ref: jumper
-            shift: [0, 3.5]
+            shift: [0, 5.5]
         params:
           side: F
           from: R1
@@ -471,7 +511,7 @@ pcbs:
         what: jumper_updated
         where:
           - ref: jumper
-            shift: [0, 1.25]
+            shift: [0, 3.25]
         params:
           side: F
           from: R2
@@ -480,7 +520,7 @@ pcbs:
         what: jumper_updated
         where:
           - ref: jumper
-            shift: [0, -1]
+            shift: [0, 1]
         params:
           side: F
           from: R3
@@ -549,8 +589,13 @@ pcbs:
           - ref: matrix_inner_bottom
             shift: [kx + 2.5, -5.5]
         params:
-          S1: SROT
-          S2: GND
+          S1: C2
+          S2: R3
           A: ROT1
           B: GND
           C: ROT2
+
+cases:
+  bottom:
+    - name: board
+      extrude: 1
