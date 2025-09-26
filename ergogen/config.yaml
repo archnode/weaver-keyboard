@@ -139,8 +139,8 @@ points:
         second:
           key:
             column_net: C0
-            shift: [-1.25, -1.5]
-            splay: -14
+            shift: [-1.1, -1.65]
+            splay: -12
             spread: ks + 2.25     
             tags:
               - key
@@ -149,9 +149,9 @@ points:
         third:
           key:
             column_net: C1
-            shift: [-2, -5.5]
+            shift: [-1.35, -5.85]
             height: 1.25 ky
-            splay: -8
+            splay: -10
             spread: ks + 2.5
             tags:
               - diode
@@ -159,7 +159,7 @@ points:
               - key_1_25
         fourth:
           key:
-            shift: [-3.75, -5.5 - 0.125 ky]
+            shift: [-3, -5.7 - 0.125 ky]
             height: 1.5 ky
             splay: 0
             column_net: C1
@@ -231,69 +231,44 @@ outlines:
         - ref: matrix_inner_top
           shift: [1.75 kx + 1.25, 0.5 ky + 0.75]
         - ref: matrix_inner_bottom
-          shift: [1.75 kx + 1.25, -0.5 ky - 8.75]
+          shift: [1.75 kx + 1.25, -0.5 ky - 2.75]
+        # Skewed at thumb plate
         - ref: matrix_inner_bottom
-          shift: [1.75 kx - 4, -0.5 ky - 8.75]
+          shift: [1.75 kx - 3, -0.5 ky - 14]
+        - ref: matrix_inner_bottom
+          shift: [0, -0.5 ky - 14]
         - ref: matrix_inner_bottom
           shift: [kx / 2, -0.5 ky - 0.75]
         - ref: matrix_ring_bottom
           shift: [-0.5 kx - 0.25, -0.5 ky - 3]
-    # # Thumbfan Plate
-    # - what: polygon
-    #   operation: add
-    #   bound: true
-    #   fillet: 1
-    #   points:
-    #     - ref: thumbfan_first_home
-    #       shift: [-0.5 kx - 0.75, 0.5 ky + 5]
-    #     - ref: thumbfan_first_home
-    #       shift: [0.5 kx + 41.25, 0.5 ky + 2]
-    #     - ref: thumbfan_third_home
-    #       shift: [8, 0.5 ky + 2.5]
-    #     - ref: thumbfan_fourth_home
-    #       shift: [0.5 kx + 1.5, 0.75 ky + 1.5]
-    #     - ref: thumbfan_fourth_home
-    #       shift: [0.5 kx + 1.5, -0.75 ky - 1.5]
-    #     - ref: thumbfan_fourth_home
-    #       shift: [-0.5 kx - 0.75, -0.75 ky - 1.25]
-    #     - ref: thumbfan_third_home
-    #       shift: [4, -0.5 ky - 3.25]
-    #     - ref: thumbfan_first_home
-    #       shift: [0.5 kx, -0.5 ky - 2.75]
-    #     - ref: thumbfan_first_home
-    #       shift: [-0.5 kx - 0.75, -0.5 ky - 0.75]
-    # Outer rows
-    - what: rectangle
-      where:
-        - ref: matrix_inner_bottom
-          shift: [kx * 0.5 + 4, -15]
-      operation: add
-      bound: true
-      size: [40,15]
-      corner: 0
+    # Thumbfan Plate
+    # Decoration below fourth home
     - what: rectangle
       where:
         - ref: thumbfan_fourth_home
-          shift: [-7.75, -ky/2 + 0.675]
+          shift: [-7, -ky/2 + 0.9]
           rotate: 22
       operation: add
       bound: true
       size: [10,10]
       corner: 1
+    # Fourth outline
     - what: rectangle
       where:
         - ref: thumbfan_fourth_home
+          shift: [0.25, 0]
       operation: add
       bound: true
-      size: [kx + 1.5, ky * 1.5 + 1.5]
-      corner: 0
+      size: [kx + 1, ky * 1.5 + 1.25]
+      corner: 1
+    # Second and third
     - what: rectangle
       where:
         - ref: thumbfan_third_home
-          shift: [-kx * 0.75, 0]
+          shift: [-kx * 0.75, 0.03]
       operation: add
       bound: true
-      size: [kx * 3, ky * 1.25 + 1]
+      size: [kx * 3, ky * 1.25 + 1.5]
       corner: 0
     - what: rectangle
       where:
@@ -356,7 +331,6 @@ pcbs:
           GP12: C5
           GP11: C4
           GP10: C3
-          GP0: SROT
           GP1: ROT2
           GP2: ROT1
 
@@ -489,15 +463,6 @@ pcbs:
           side: F
           from: C2
           to: R1
-      jumper_row_4:
-        what: jumper_updated
-        where:
-          - ref: jumper
-            shift: [0, 7.75]
-        params:
-          side: F
-          from: R0
-          to: R0
       jumper_row_5:
         what: jumper_updated
         where:
@@ -525,34 +490,6 @@ pcbs:
           side: F
           from: R3
           to: C3
-      # row_via_R0:
-      #   what: simple_via
-      #   where:
-      #     - ref: matrix_inner_top
-      #       shift: [kx / 2 - 3.5, 2]
-      #   params:
-      #     net: R0
-      # row_via_R1:
-      #   what: simple_via
-      #   where:
-      #     - ref: matrix_inner_top
-      #       shift: [kx / 2 - 1.5, -ky / 2]
-      #   params:
-      #     net: R1
-      # row_via_C0:
-      #   what: simple_via
-      #   where:
-      #     - ref: matrix_inner_top
-      #       shift: [kx / 2 - 1.5, -ky / 2 - 1.25]
-      #   params:
-      #     net: C0
-      # row_via_C1:
-      #   what: simple_via
-      #   where:
-      #     - ref: matrix_inner_top
-      #       shift: [kx / 2 - 1.5, -ky / 2 - 2.5]
-      #   params:
-      #     net: C1
       mounting_hole_1:
         what: mountinghole
         where:
@@ -587,7 +524,7 @@ pcbs:
         what: ceoloide/rotary_encoder_ec11_ec12
         where:
           - ref: matrix_inner_bottom
-            shift: [kx + 2.5, -5.5]
+            shift: [kx + 5.5, -5.5]
         params:
           S1: C2
           S2: R3

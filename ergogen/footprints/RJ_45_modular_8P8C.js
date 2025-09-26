@@ -81,7 +81,7 @@ module.exports = {
         		(layer "${primary_side}.SilkS")
         		(uuid "e8f46169-76a7-47ed-9038-c61888c61013")
        	)
-        ${p.reversible && `
+        ${p.reversible ? `
          	(fp_line
           		(start -8.889729 10.160077)
           		(end -8.889729 -1.799923)
@@ -103,28 +103,49 @@ module.exports = {
           		(layer "${secondary_side}.SilkS")
           		(uuid "f9f32a32-744d-491c-8b85-5d118bc93e94")
          	)
-        `}
-       	(fp_line
-        		(start -8.889729 -8.254923)
-        		(end -1.269729 -8.254923)
-        		(stroke (width 0.15) (type solid))
-        		(layer "Dwgs.User")
-        		(uuid "9419e40d-adc9-4b5c-962f-5978b26e7d7d")
-       	)
-       	(fp_line
-        		(start -8.889729 -6.349923)
-        		(end -8.889729 -8.254923)
-        		(stroke (width 0.15) (type solid))
-        		(layer "Dwgs.User")
-        		(uuid "60b3c8eb-0509-41d9-aafc-79f017fbee18")
-       	)
-       	(fp_line
-        		(start -8.889729 -3.809923)
-        		(end -8.889729 -6.349923)
-        		(stroke (width 0.15) (type solid))
-        		(layer "Dwgs.User")
-        		(uuid "2101e4a6-c46b-48d4-bcc8-2c9089b4480d")
-       	)
+         	(fp_line
+          		(start -1.269729 -8.254923)
+          		(end -1.269729 -6.984923)
+          		(stroke (width 0.15) (type solid))
+          		(layer "Dwgs.User")
+          		(uuid "15103745-2a64-4e43-b810-ecd399f8ec52")
+         	)
+         	(fp_line
+          		(start -8.889729 -8.254923)
+          		(end -1.269729 -8.254923)
+          		(stroke (width 0.15) (type solid))
+          		(layer "Dwgs.User")
+          		(uuid "9419e40d-adc9-4b5c-962f-5978b26e7d7d")
+         	)
+         	(fp_line
+          		(start -8.889729 -6.349923)
+          		(end -8.889729 -8.254923)
+          		(stroke (width 0.15) (type solid))
+          		(layer "Dwgs.User")
+          		(uuid "60b3c8eb-0509-41d9-aafc-79f017fbee18")
+         	)
+         	(fp_line
+          		(start -8.889729 -3.809923)
+          		(end -8.889729 -6.349923)
+          		(stroke (width 0.15) (type solid))
+          		(layer "Dwgs.User")
+          		(uuid "2101e4a6-c46b-48d4-bcc8-2c9089b4480d")
+         	)
+         	(fp_line
+          		(start 6.350271 -8.254923)
+          		(end 6.350271 -6.349923)
+          		(stroke (width 0.15) (type solid))
+          		(layer "Dwgs.User")
+          		(uuid "0686d646-41a5-40ce-bb96-24cc2afb61cb")
+         	)
+         	(fp_line
+          		(start 6.350271 -6.349923)
+          		(end 6.350271 -3.809923)
+          		(stroke (width 0.15) (type solid))
+          		(layer "Dwgs.User")
+          		(uuid "bca07e24-97ff-45d5-8f52-e50098b77f1e")
+         	)
+        ` : ''}
        	(fp_line
         		(start -7.62 -8.255)
         		(end -7.62 -6.35)
@@ -138,13 +159,6 @@ module.exports = {
         		(stroke (width 0.15) (type solid))
         		(layer "Dwgs.User")
         		(uuid "c1f7fe3d-a589-4023-a50d-16a467fc6b58")
-       	)
-       	(fp_line
-        		(start -1.269729 -8.254923)
-        		(end -1.269729 -6.984923)
-        		(stroke (width 0.15) (type solid))
-        		(layer "Dwgs.User")
-        		(uuid "15103745-2a64-4e43-b810-ecd399f8ec52")
        	)
        	(fp_line
         		(start -1.269729 -8.254923)
@@ -168,20 +182,6 @@ module.exports = {
         		(uuid "4572e0a8-82f1-4231-89b2-ca22fa1437ae")
        	)
        	(fp_line
-        		(start 6.350271 -8.254923)
-        		(end 6.350271 -6.349923)
-        		(stroke (width 0.15) (type solid))
-        		(layer "Dwgs.User")
-        		(uuid "0686d646-41a5-40ce-bb96-24cc2afb61cb")
-       	)
-       	(fp_line
-        		(start 6.350271 -6.349923)
-        		(end 6.350271 -3.809923)
-        		(stroke (width 0.15) (type solid))
-        		(layer "Dwgs.User")
-        		(uuid "bca07e24-97ff-45d5-8f52-e50098b77f1e")
-       	)
-       	(fp_line
         		(start 7.62 -8.255)
         		(end 0 -8.255)
         		(stroke (width 0.15) (type solid))
@@ -202,7 +202,7 @@ module.exports = {
         		(layer "Dwgs.User")
         		(uuid "e7d358a6-f8fc-490a-9a56-b2394605d064")
        	)
-        ${p.reversible && `
+        ${p.reversible ? `
          	(fp_text user "${p.designator}"
           		(at -0.918614 1.414566 0)
           		(layer "${secondary_side}.Fab")
@@ -212,7 +212,7 @@ module.exports = {
          			  (font (size 0.5 0.5) (thickness 0.1))
           		)
          	)
-        `}
+        ` : ''}
        	(fp_text user "${p.designator}"
         		(at 0.391115 0.505511 0)
         		(layer "${primary_side}.Fab")
@@ -254,7 +254,7 @@ module.exports = {
         		(uuid "eac142ca-5778-4054-bbaf-e225ab7e2b6f")
        	)
         
-        ${p.reversible && `
+        ${p.reversible ? `
          	(pad "" thru_hole circle
           		(at -9.019729 -3.049923)
           		(size 2 2)
@@ -285,9 +285,9 @@ module.exports = {
           		(remove_unused_layers no)
           		(uuid "86bc782a-91e6-4b94-9f89-3a5800b7b7c3")
          	)
-        `}
+        ` : ''}
         
-        ${p.reverse ? pins('-', '') : pins('', '-')}
+        ${p.reverse ? pins('', '-') : pins('-', '')}
       
       )
     `;
@@ -354,13 +354,13 @@ module.exports = {
       // Add pad to make reversible
       if (p.reversible) {
         output += `
-         	(pad "9" thru_hole rect
-        		(at ${def_neg}5.714729 6.350077 ${p.rot})
-        		(size 1.524 1.524)
-        		(drill 0.9)
-        		(layers "*.Cu" "*.Mask")
-            ${p.NP8.str}
-         	)
+       	(pad "9" thru_hole rect
+      		(at ${def_neg}5.714729 6.350077 ${p.rot})
+      		(size 1.524 1.524)
+      		(drill 0.9)
+      		(layers "*.Cu" "*.Mask")
+          ${p.NP8.str}
+       	)
         `;
       }
       

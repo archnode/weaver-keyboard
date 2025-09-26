@@ -3,19 +3,19 @@
     "GenerationSoftware": {
       "Vendor": "KiCad",
       "Application": "Pcbnew",
-      "Version": "9.0.3"
+      "Version": "9.0.4"
     },
-    "CreationDate": "2025-08-17T12:37:57+02:00"
+    "CreationDate": "2025-09-26T11:06:21+02:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
-      "Name": "weaver-routed-v2",
+      "Name": "weaver-routed-v2-1",
       "GUID": "77656176-6572-42d7-926f-757465642d76",
       "Revision": "0.1"
     },
     "Size": {
-      "X": 160.4938,
-      "Y": 119.8785
+      "X": 160.1301,
+      "Y": 111.0798
     },
     "LayerNumber": 2,
     "BoardThickness": 1.6,
@@ -34,47 +34,47 @@
   ],
   "FilesAttributes": [
     {
-      "Path": "weaver-routed-v2-F_Cu.gbr",
+      "Path": "weaver-routed-v2-1-F_Cu.gbr",
       "FileFunction": "Copper,L1,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "weaver-routed-v2-B_Cu.gbr",
+      "Path": "weaver-routed-v2-1-B_Cu.gbr",
       "FileFunction": "Copper,L2,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "weaver-routed-v2-F_Paste.gbr",
+      "Path": "weaver-routed-v2-1-F_Paste.gbr",
       "FileFunction": "SolderPaste,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "weaver-routed-v2-B_Paste.gbr",
+      "Path": "weaver-routed-v2-1-B_Paste.gbr",
       "FileFunction": "SolderPaste,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "weaver-routed-v2-F_Silkscreen.gbr",
+      "Path": "weaver-routed-v2-1-F_Silkscreen.gbr",
       "FileFunction": "Legend,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "weaver-routed-v2-B_Silkscreen.gbr",
+      "Path": "weaver-routed-v2-1-B_Silkscreen.gbr",
       "FileFunction": "Legend,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "weaver-routed-v2-F_Mask.gbr",
+      "Path": "weaver-routed-v2-1-F_Mask.gbr",
       "FileFunction": "SolderMask,Top",
       "FilePolarity": "Negative"
     },
     {
-      "Path": "weaver-routed-v2-B_Mask.gbr",
+      "Path": "weaver-routed-v2-1-B_Mask.gbr",
       "FileFunction": "SolderMask,Bot",
       "FilePolarity": "Negative"
     },
     {
-      "Path": "weaver-routed-v2-Edge_Cuts.gbr",
+      "Path": "weaver-routed-v2-1-Edge_Cuts.gbr",
       "FileFunction": "Profile",
       "FilePolarity": "Positive"
     }
