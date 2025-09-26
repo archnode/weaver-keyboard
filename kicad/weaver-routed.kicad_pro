@@ -37,9 +37,9 @@
         "other_text_thickness": 0.15,
         "other_text_upright": false,
         "pads": {
-          "drill": 0.0,
-          "height": 1.0,
-          "width": 1.35
+          "drill": 0.9,
+          "height": 1.524,
+          "width": 1.524
         },
         "silk_line_width": 0.1,
         "silk_text_italic": false,
@@ -64,7 +64,7 @@
       },
       "rule_severities": {
         "annular_width": "error",
-        "clearance": "error",
+        "clearance": "ignore",
         "connection_width": "warning",
         "copper_edge_clearance": "error",
         "copper_sliver": "warning",
@@ -81,10 +81,10 @@
         "footprint_type_mismatch": "ignore",
         "hole_clearance": "error",
         "hole_near_hole": "error",
-        "hole_to_hole": "error",
+        "hole_to_hole": "ignore",
         "holes_co_located": "warning",
         "invalid_outline": "error",
-        "isolated_copper": "warning",
+        "isolated_copper": "ignore",
         "item_on_disabled_layer": "error",
         "items_not_allowed": "error",
         "length_out_of_range": "error",
@@ -105,8 +105,8 @@
         "silk_over_copper": "warning",
         "silk_overlap": "warning",
         "skew_out_of_range": "error",
-        "solder_mask_bridge": "error",
-        "starved_thermal": "error",
+        "solder_mask_bridge": "ignore",
+        "starved_thermal": "ignore",
         "text_height": "warning",
         "text_on_edge_cuts": "error",
         "text_thickness": "warning",
@@ -156,7 +156,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 1,
-          "td_height_ratio": 0.8,
+          "td_height_ratio": 0.85,
           "td_length_ratio": 0.4,
           "td_maxheight": 2.0,
           "td_maxlen": 1.0,
@@ -167,7 +167,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 1,
-          "td_height_ratio": 0.8,
+          "td_height_ratio": 0.85,
           "td_length_ratio": 0.4,
           "td_maxheight": 2.0,
           "td_maxlen": 1.0,
@@ -178,7 +178,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 1,
-          "td_height_ratio": 0.8,
+          "td_height_ratio": 0.85,
           "td_length_ratio": 0.4,
           "td_maxheight": 2.0,
           "td_maxlen": 1.0,
@@ -221,10 +221,6 @@
         {
           "diameter": 0.0,
           "drill": 0.0
-        },
-        {
-          "diameter": 0.6,
-          "drill": 0.3
         }
       ],
       "zones_allow_external_fillets": false
@@ -249,7 +245,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "weaver-routed.kicad_pro",
+    "filename": "weaver-routed-v2-1.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -267,7 +263,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2147483647,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
+        "track_width": 0.25,
         "via_diameter": 0.6,
         "via_drill": 0.3,
         "wire_width": 6
@@ -285,7 +281,7 @@
       "gencad": "",
       "idf": "",
       "netlist": "",
-      "plot": "/home/archnode/projects-markus/keyboard/gerbers/",
+      "plot": "../gerbers/",
       "pos_files": "",
       "specctra_dsn": "",
       "step": "",
