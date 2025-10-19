@@ -166,6 +166,213 @@
 	(net 45 "NP8")
 	(net 46 "NP0")
 	(net 47 "GP0")
+		(footprint "lib:Jumper"
+		(layer "F.Cu")
+		(uuid "2ce669cb-826f-4995-bdc3-16ed7097d0a0")
+		(at 207.051573 84.553159)
+		(property "Reference" "J9"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "3f9e0dc4-f25e-4c89-b5df-96fecf0823a9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "1c818c56-bf09-47cf-a180-141e2823063e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6db2e96c-c707-442f-a60f-aaa8bd91503f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "938469ac-35be-4954-84bd-e17d08e9bebf")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd rect
+			(at -0.50038 0)
+			(size 0.635 1.143)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net 10 "R3")
+			(clearance 0.1905)
+			(uuid "3a0b22fb-a1bd-49a1-bc5c-404a88fbca71")
+		)
+		(pad "2" smd rect
+			(at 0.50038 0)
+			(size 0.635 1.143)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net 10 "R3")
+			(clearance 0.1905)
+			(uuid "5fdfff9a-8e72-4031-9fbe-206060bc1750")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "lib:Jumper"
+		(layer "F.Cu")
+		(uuid "3299a6e2-8a93-4e89-a2b2-917513ebce14")
+		(at 207.051573 82.303159)
+		(property "Reference" "J8"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "7af31310-1988-4691-b417-047094f74519")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "a2bb190b-78f3-426e-b23c-afef0ca10247")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9d702f8f-cce7-4a05-aca8-0b3b28e28901")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "25c048dd-7684-454d-9653-ea730451f0ac")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd rect
+			(at -0.50038 0)
+			(size 0.635 1.143)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net 9 "R2")
+			(clearance 0.1905)
+			(uuid "9eb7d906-53be-4ebc-bf9a-8d5d55c37419")
+		)
+		(pad "2" smd rect
+			(at 0.50038 0)
+			(size 0.635 1.143)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net 9 "R2")
+			(clearance 0.1905)
+			(uuid "9e3ec19b-5a22-4f86-9a91-9f842f33faff")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "lib:Jumper"
+		(layer "F.Cu")
+		(uuid "9cf4db8e-ed87-4eb0-b32f-e2988e1a785a")
+		(at 207.051573 71.053159)
+		(property "Reference" "J7"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5ca87993-932e-4b52-9402-2922032c6cea")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "4e5c9f8b-2bbd-41e1-9c55-94cdbde642f7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "359aa970-d2c0-4785-905d-4decf36afc0f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "73b6d885-4e87-4905-9a95-9386d0c2878f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd rect
+			(at -0.50038 0)
+			(size 0.635 1.143)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net 8 "R1")
+			(clearance 0.1905)
+			(uuid "9a978f74-aa2d-4d6c-b0a9-fc7195aba947")
+		)
+		(pad "2" smd rect
+			(at 0.50038 0)
+			(size 0.635 1.143)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net 8 "R1")
+			(clearance 0.1905)
+			(uuid "c0176fda-2bfb-4ccf-9f3e-ac1e8716fbad")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "MountingHole_2.2mm_M2_Pad_Via"
 		(layer "F.Cu")
 		(uuid "0347665e-2181-4815-9f47-c17a4ab4d205")

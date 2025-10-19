@@ -490,6 +490,33 @@ pcbs:
           side: F
           from: R3
           to: C3
+      jumper_row_1_rev:
+        what: jumper_updated
+        where:
+          - ref: jumper
+            shift: [0, 14.5]
+        params:
+          side: B
+          from: R1
+          to: R1
+      jumper_row_2_rev:
+        what: jumper_updated
+        where:
+          - ref: jumper
+            shift: [0, 3.25]
+        params:
+          side: B
+          from: R2
+          to: R2
+      jumper_row_3_rev:
+        what: jumper_updated
+        where:
+          - ref: jumper
+            shift: [0, 1]
+        params:
+          side: B
+          from: R3
+          to: R3
       mounting_hole_1:
         what: mountinghole
         where:
